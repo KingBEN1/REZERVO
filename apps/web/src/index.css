@@ -47,7 +47,7 @@
   .category-directory-grid { display: grid; gap: 1rem; grid-template-columns: repeat(1, minmax(0, 1fr)); }
   .category-directory-card { position: relative; isolation: isolate; min-height: 12rem; overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 1.45rem; background: #0f172a; box-shadow: 0 15px 35px rgba(0,0,0,.17); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
   .category-directory-card:hover { border-color: rgba(103,232,249,.75); box-shadow: 0 26px 48px rgba(0,0,0,.28); transform: translateY(-5px); }
-  .account-hero { @apply relative overflow-hidden rounded-[2rem] px-6 py-8 shadow-[0_28px_75px_rgba(15,23,42,.18)] sm:px-8 sm:py-10; background: linear-gradient(128deg, #0b1730, #263e78 58%, #0f766e); }
+  .account-hero { @apply relative overflow-hidden rounded-[2rem] px-6 py-8 shadow-[0_28px_75px_rgba(15,23,42,.18)] sm:px-8 sm:py-10; background: radial-gradient(circle at 72% 115%, rgba(45,212,191,.25), transparent 19rem), linear-gradient(128deg, #0b1730, #263e78 58%, #0f766e); }
   .account-hero::after { content: ''; position: absolute; width: 15rem; height: 15rem; right: -5rem; top: -7rem; border: 1px solid rgba(255,255,255,.24); border-radius: 2.5rem; transform: rotate(32deg); box-shadow: -2rem 3rem 0 rgba(45,212,191,.10); }
   .account-hero > * { @apply relative z-10; }
   .account-profile, .account-history { @apply rounded-[1.45rem] border border-white/80 bg-white/90 shadow-[0_18px_45px_rgba(15,23,42,.08)] backdrop-blur-xl; }
@@ -144,13 +144,13 @@
 .home-footer a:hover { color: white; }
 
 /* Public pages share the same visual language as the home experience. */
-.unified-page { position: relative; isolation: isolate; min-height: calc(100vh - 4rem); color: #f8fafc; background: #07111f; box-shadow: 0 0 0 100vmax #07111f; clip-path: inset(0 -100vmax); }
+.unified-page { position: relative; isolation: isolate; width: 100%; min-height: calc(100vh - 4rem); color: #f8fafc; background: #07111f; }
 .unified-page::before { position: absolute; z-index: -2; inset: 0; content: ''; background: radial-gradient(circle at 8% 7%, rgba(59,130,246,.15), transparent 27rem), radial-gradient(circle at 94% 19%, rgba(20,184,166,.13), transparent 31rem), linear-gradient(150deg, #07111f, #09192c 55%, #07121f); }
 .unified-page::after { position: absolute; z-index: -1; inset: 0; pointer-events: none; content: ''; opacity: .15; background-image: linear-gradient(rgba(148,163,184,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.11) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 85%); }
 .unified-page .eyebrow { color: #67e8f9; }
 .unified-page h1, .unified-page h2, .unified-page h3 { color: #f8fafc; }
 .unified-section-title { color: white; }
-.unified-page .empty-state { min-height: 13rem; border-color: rgba(103,232,249,.18); background: linear-gradient(135deg, rgba(14,36,61,.93), rgba(22,37,75,.88)); box-shadow: inset 0 1px rgba(255,255,255,.07), 0 20px 45px rgba(0,0,0,.22); }
+.unified-page .empty-state { min-height: 10.5rem; border-color: rgba(103,232,249,.18); background: linear-gradient(135deg, rgba(14,36,61,.93), rgba(22,37,75,.88)); box-shadow: inset 0 1px rgba(255,255,255,.07), 0 20px 45px rgba(0,0,0,.22); }
 .unified-page .empty-state p { color: #cbd5e1; }
 .unified-page .account-profile, .unified-page .account-history, .unified-page .account-business-card, .unified-page .account-booking { border-color: rgba(148,163,184,.18); background: rgba(15,30,50,.76); color: #f8fafc; box-shadow: inset 0 1px rgba(255,255,255,.06), 0 18px 38px rgba(0,0,0,.16); backdrop-filter: blur(16px); }
 .unified-page .account-profile-header { border-color: rgba(148,163,184,.16); background: linear-gradient(110deg, rgba(16,53,77,.86), rgba(21,42,82,.8)); }
@@ -180,6 +180,17 @@
 .unified-page .about-value-card p, .unified-page .about-step-card p, .unified-page .about-story p { color: #cbd5e1; }
 .unified-page .about-story { background: rgba(7,17,31,.18); border-block: 1px solid rgba(148,163,184,.12); }
 .unified-page .about-story h2, .unified-page .about-page h2 { color: white; }
+
+/* A full-bleed canvas avoids the boxed-in look on wide desktop displays. */
+@media (min-width: 1280px) {
+  .account-page .page-shell, .discovery-page .page-shell { max-width: 100rem; }
+  .account-page .account-profile { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+  .account-page .account-profile > :last-child { min-width: 29rem; border-left: 1px solid rgba(148,163,184,.18); }
+  .account-page .account-profile > :last-child.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; }
+}
+@media (max-width: 1279px) {
+  .account-page .account-profile > :last-child { border-top: 1px solid rgba(148,163,184,.18); }
+}
 
 @media (min-width: 640px) {
   .category-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

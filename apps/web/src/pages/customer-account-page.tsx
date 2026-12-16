@@ -126,7 +126,8 @@ export function CustomerAccountPage() {
   return (
     <>
       <SiteHeader />
-      <main className="unified-page account-page page-shell py-7 sm:py-10">
+      <main className="unified-page account-page">
+        <div className="page-shell py-7 sm:py-10 lg:py-12">
         <div className="account-hero flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow text-cyan-200">Llogaria e klientit</p>
@@ -273,6 +274,7 @@ export function CustomerAccountPage() {
             </div>
           </section>
         )}
+        </div>
       </main>
     </>
   );

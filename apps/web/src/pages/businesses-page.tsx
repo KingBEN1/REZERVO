@@ -99,7 +99,8 @@ export function BusinessesPage() {
   return (
     <>
       <SiteHeader />
-      <main className="unified-page discovery-page page-shell py-7 sm:py-10">
+      <main className="unified-page discovery-page">
+        <div className="page-shell py-7 sm:py-10 lg:py-12">
         <div className="discovery-hero">
           <div
             aria-hidden
@@ -391,6 +392,7 @@ export function BusinessesPage() {
           ))}
           </>
         )}
+        </div>
       </main>
     </>
   );
