@@ -16,7 +16,7 @@
 }
 
 @layer components {
-  .page-shell { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .page-shell { @apply mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-10 2xl:px-12; }
   .eyebrow { @apply text-xs font-extrabold uppercase tracking-[.18em] text-moss; }
   .display { font-family: 'Sora', 'Manrope', sans-serif; letter-spacing: -.035em; }
   .surface { @apply rounded-3xl border border-slate-200/90 bg-white shadow-[0_16px_45px_rgba(15,23,42,.07)]; }
@@ -44,6 +44,9 @@
   .discovery-card::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: -.55rem; height: 1rem; z-index: -1; border-radius: 999px; background: rgba(15,23,42,.13); filter: blur(9px); opacity: .45; transition: opacity .3s ease; }
   .discovery-card:hover { @apply border-cyan-300/70 shadow-[0_28px_52px_rgba(30,64,175,.16)]; transform: perspective(900px) rotateX(2.2deg) rotateY(-1.4deg) translateY(-7px); }
   .discovery-card:hover::after { opacity: .75; }
+  .category-directory-grid { display: grid; gap: 1rem; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .category-directory-card { position: relative; isolation: isolate; min-height: 12rem; overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 1.45rem; background: #0f172a; box-shadow: 0 15px 35px rgba(0,0,0,.17); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+  .category-directory-card:hover { border-color: rgba(103,232,249,.75); box-shadow: 0 26px 48px rgba(0,0,0,.28); transform: translateY(-5px); }
   .account-hero { @apply relative overflow-hidden rounded-[2rem] px-6 py-8 shadow-[0_28px_75px_rgba(15,23,42,.18)] sm:px-8 sm:py-10; background: linear-gradient(128deg, #0b1730, #263e78 58%, #0f766e); }
   .account-hero::after { content: ''; position: absolute; width: 15rem; height: 15rem; right: -5rem; top: -7rem; border: 1px solid rgba(255,255,255,.24); border-radius: 2.5rem; transform: rotate(32deg); box-shadow: -2rem 3rem 0 rgba(45,212,191,.10); }
   .account-hero > * { @apply relative z-10; }
@@ -177,6 +180,17 @@
 .unified-page .about-value-card p, .unified-page .about-step-card p, .unified-page .about-story p { color: #cbd5e1; }
 .unified-page .about-story { background: rgba(7,17,31,.18); border-block: 1px solid rgba(148,163,184,.12); }
 .unified-page .about-story h2, .unified-page .about-page h2 { color: white; }
+
+@media (min-width: 640px) {
+  .category-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .category-directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1440px) {
+  .category-directory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .category-directory-card { min-height: 13rem; }
+}
 
 @keyframes home-reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes home-orbit { to { transform: translate(3rem, -2rem) scale(1.13); } }

@@ -128,16 +128,16 @@ export function BusinessesPage() {
               </div>
               <p className="text-sm text-slate-500">Kliko një kategori për të parë vetëm ato biznese.</p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {categories.data?.categories.map((category, index) => (
+            <div className="category-directory-grid">
+              {categories.data?.categories.map((category) => (
                 <Link
                   key={category.id}
                   to={`/businesses?category=${encodeURIComponent(category.slug)}`}
-                  className={`group relative isolate min-h-44 overflow-hidden rounded-[1.45rem] border border-white/70 bg-slate-900 shadow-[0_16px_32px_rgba(15,23,42,.13)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_25px_45px_rgba(15,23,42,.22)] ${index < 2 ? 'sm:min-h-56' : ''}`}
+                  className="category-directory-card group"
                 >
                   <img src={categoryImage(category.slug)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-slate-950/5" />
-                  <div className="relative flex min-h-44 flex-col justify-end p-5 text-white sm:min-h-48">
+                  <div className="relative flex min-h-48 flex-col justify-end p-5 text-white">
                     <span className="mb-3 w-fit rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[.16em] backdrop-blur">Rezervo</span>
                     <h3 className="display text-lg font-bold leading-tight">{category.name}</h3>
                     <span className="mt-2 text-sm font-bold text-cyan-200 transition group-hover:translate-x-1">Shiko bizneset →</span>
